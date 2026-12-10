@@ -43,16 +43,6 @@ export function initRoomFilters(rooms = []) {
   });
 }
 
-export function initFloatingWidget() {
-  const widget = document.getElementById('floating-widget');
-  const closeBtn = document.getElementById('close-floating-widget');
-  if (!widget || !closeBtn) return;
-
-  closeBtn.addEventListener('click', () => {
-    widget.hidden = true;
-  });
-}
-
 export function initFaqAccordion(container) {
   if (!container) return;
 

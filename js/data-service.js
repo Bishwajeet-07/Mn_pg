@@ -81,11 +81,6 @@ export function bindDataAttributes(data) {
     diningImg.alt = data.dining.imageAlt || 'Dining area';
   }
 
-  const mapEmbed = document.getElementById('google-map-embed');
-  if (mapEmbed && data.site?.mapLinks?.embedUrl) {
-    mapEmbed.src = data.site.mapLinks.embedUrl;
-  }
-
   const modalMsg = document.getElementById('modal-message');
   if (modalMsg && data.contact?.defaultMessage) {
     modalMsg.value = data.contact.defaultMessage;

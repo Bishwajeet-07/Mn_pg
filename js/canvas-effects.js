@@ -311,42 +311,166 @@ function initContactCanvas() {
   });
 }
 
-let amenitiesController = null;
+/**
+ * 5. Location Neighbourhood Map Canvas:
+ *    Bespoke architectural street schematic centered on M.N PG (134/1-B,
+ *    Rajagopala Nagara Main Road, 3rd Phase, Laggere, Bengaluru 560058).
+ *    Eliminates third-party iframe blocks while staying clickable via Map links.
+ */
+function initLocationCanvas() {
+  const canvas = document.getElementById('location-canvas');
+  if (!canvas) return;
+
+  createCanvasController(canvas, (ctx, w, h, t) => {
+    ctx.clearRect(0, 0, w, h);
+
+    // Warm cartographic paper base
+    ctx.fillStyle = '#faf6eb';
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle city block grid
+    ctx.strokeStyle = 'rgba(212, 206, 192, 0.45)';
+    ctx.lineWidth = 1;
+    const step = 48;
+    for (let x = step; x < w; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = step; y < h; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    // Soft neighborhood zone blocks
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.fillRect(w * 0.08, h * 0.14, w * 0.28, h * 0.24);
+    ctx.fillRect(w * 0.62, h * 0.12, w * 0.30, h * 0.28);
+    ctx.fillRect(w * 0.10, h * 0.60, w * 0.32, h * 0.26);
+    ctx.fillRect(w * 0.60, h * 0.62, w * 0.30, h * 0.24);
+
+    // Secondary cross-roads
+    ctx.strokeStyle = '#e7dfd0';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.32, 0);
+    ctx.lineTo(w * 0.44, h);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(w * 0.74, 0);
+    ctx.lineTo(w * 0.68, h);
+    ctx.stroke();
+
+    // Main Arterial Road: Rajagopala Nagara Main Road
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.56);
+    ctx.quadraticCurveTo(w * 0.48, h * 0.46, w, h * 0.34);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(234, 179, 8, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.56);
+    ctx.quadraticCurveTo(w * 0.48, h * 0.46, w, h * 0.34);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Road & neighbourhood labels (responsive so mobile never clips)
+    const isNarrow = w < 460;
+    ctx.save();
+    ctx.font = `600 ${isNarrow ? 10 : 11}px "JetBrains Mono", monospace`;
+    ctx.fillStyle = '#71717a';
+    ctx.fillText(isNarrow ? 'RAJAGOPALA NAGARA RD' : 'RAJAGOPALA NAGARA MAIN RD', w * 0.05, h * 0.49);
+    ctx.textAlign = 'right';
+    ctx.fillText('GANAPATHY NAGAR', w - 16, h * 0.22);
+    ctx.fillText(isNarrow ? 'TO PEENYA →' : 'TO PEENYA INDUSTRIAL AREA →', w - 16, h * 0.80);
+    ctx.textAlign = 'left';
+    ctx.fillText('3RD PHASE, LAGGERE', w * 0.06, h * 0.74);
+    ctx.restore();
+
+    // Landmark Pin: Rajgopal Nagar Police Station
+    const psX = w * 0.25;
+    const psY = h * 0.60;
+    ctx.fillStyle = '#3f3f46';
+    ctx.beginPath();
+    ctx.arc(psX, psY, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = `600 ${isNarrow ? 10 : 11}px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillStyle = '#18181b';
+    ctx.textAlign = 'center';
+    ctx.fillText(isNarrow ? 'Rajgopal Nagar PS' : 'Rajgopal Nagar Police Station', Math.max(82, psX), psY + 18);
+    ctx.textAlign = 'left';
+
+    // Central Pulsing Beacon: M.N PG (134/1-B)
+    const pinX = w * 0.52;
+    const pinY = h * 0.45;
+    const pulse = (Math.sin(t * 2.4) + 1) * 0.5;
+
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 18 + pulse * 14, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 212, 57, ${(0.28 - pulse * 0.18).toFixed(3)})`;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 12, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffd439';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#09090b';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#09090b';
+    ctx.fill();
+
+    // Crisp Callout Pill above M.N PG Pin
+    const label = 'M.N PG • 134/1-B (5.0★)';
+    ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+    const textW = ctx.measureText(label).width;
+    const boxW = textW + 24;
+    const boxH = 30;
+    const boxX = Math.min(Math.max(12, pinX - boxW / 2), w - boxW - 12);
+    const boxY = pinY - 48;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#eab308';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(boxX, boxY, boxW, boxH, 999);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#09090b';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  });
+}
 
 export function initAmbientCanvases() {
   initHeroCanvas();
-  amenitiesController = initAmenitiesCanvas();
+  initAmenitiesCanvas();
   initReviewsCanvas();
   initContactCanvas();
+  initLocationCanvas();
 }
 
 export function refreshAmbientCanvases() {
-  amenitiesController?.refresh();
+  // Handled automatically by each canvas controller's ResizeObserver.
 }
 
 export function initScrollReveals() {
-  const targets = document.querySelectorAll('.section .section-header, .section .card, .section .gallery-mosaic');
-  if (!targets.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-  );
-
-  targets.forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top > window.innerHeight * 0.95) {
-      el.classList.add('reveal-ready');
-      observer.observe(el);
-    }
-  });
+  // Sections render immediately visible at opacity: 1 for zero blank gaps on fast scroll or static crawls.
 }

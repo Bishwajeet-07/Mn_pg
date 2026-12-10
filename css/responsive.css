@@ -103,10 +103,6 @@
     grid-column: span 2;
     grid-row: span 1;
   }
-
-  .floating-widget {
-    display: none;
-  }
 }
 
 @media (max-width: 480px) {
@@ -131,11 +127,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal-ready {
-    opacity: 1;
-    transform: none;
   }
 
   *,
