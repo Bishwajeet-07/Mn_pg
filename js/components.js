@@ -11,12 +11,15 @@ export function renderHighlights(container, highlights = []) {
   if (!container) return;
   container.innerHTML = highlights
     .map(
-      (item) => `
-      <div class="pillar-card">
-        <div class="pillar-card__icon">${getIcon(item.icon)}</div>
+      (item, index) => `
+      <div class="matrix-cell">
+        <div class="matrix-cell__top">
+          <span class="matrix-cell__index">${String(index + 1).padStart(2, '0')}</span>
+          <div class="matrix-cell__icon">${getIcon(item.icon)}</div>
+        </div>
         <div>
-          <div class="pillar-card__title">${escapeHtml(item.title)}</div>
-          <p class="pillar-card__desc">${escapeHtml(item.description)}</p>
+          <div class="matrix-cell__title">${escapeHtml(item.title)}</div>
+          <p class="matrix-cell__desc">${escapeHtml(item.description)}</p>
         </div>
       </div>`
     )
@@ -33,13 +36,37 @@ export function renderRooms(container, rooms = [], filter = 'all') {
     .map(
       (room) => `
       <article class="card card--interactive room-card">
-        <div class="room-card__media">
-          <img src="${escapeHtml(room.image)}" alt="${escapeHtml(room.imageAlt)}" loading="lazy" />
-          ${room.badge ? `<span class="badge badge--gold room-card__badge">${escapeHtml(room.badge)}</span>` : ''}
-        </div>
-        <div class="room-card__body">
-          <h3 class="room-card__title">${escapeHtml(room.title)}</h3>
-          <p class="room-card__desc">${escapeHtml(room.description)}</p>
+        <div style="display: grid; gap: var(--space-4);">
+          <div class="room-card__top">
+            ${room.badge ? `<span class="badge badge--gold">${escapeHtml(room.badge)}</span>` : '<span></span>'}
+            <span class="status-dot">Available</span>
+          </div>
+
+          <div class="room-card__media">
+            <img src="${escapeHtml(room.image)}" alt="${escapeHtml(room.imageAlt)}" loading="lazy" />
+          </div>
+
+          <div>
+            <h3 class="room-card__title">${escapeHtml(room.title)}</h3>
+            <p class="room-card__desc">${escapeHtml(room.description)}</p>
+          </div>
+
+          ${
+            room.specs?.length
+              ? `<div class="room-specs-bar">
+                  ${room.specs
+                    .map(
+                      (spec) => `
+                    <div class="room-spec">
+                      <span class="room-spec__label">${escapeHtml(spec.label)}</span>
+                      <span class="room-spec__value">${escapeHtml(spec.value)}</span>
+                    </div>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+
           <ul class="room-card__features">
             ${(room.features || [])
               .map(
@@ -51,15 +78,16 @@ export function renderRooms(container, rooms = [], filter = 'all') {
               )
               .join('')}
           </ul>
-          <div class="room-card__footer">
-            <div>
-              <span class="room-card__tariff-label">${escapeHtml(room.tariffLabel)}</span>
-              <span class="room-card__tariff-value">${escapeHtml(room.tariffValue)}</span>
-            </div>
-            <button class="btn btn--primary" type="button" data-open-enquiry="${escapeHtml(room.title)}">
-              Enquire
-            </button>
+        </div>
+
+        <div class="room-card__footer">
+          <div>
+            <span class="room-card__tariff-label">${escapeHtml(room.tariffLabel)}</span>
+            <span class="room-card__tariff-value">${escapeHtml(room.tariffValue)}</span>
           </div>
+          <button class="btn btn--primary" type="button" data-open-enquiry="${escapeHtml(room.title)}">
+            Enquire ↗
+          </button>
         </div>
       </article>`
     )
@@ -69,21 +97,36 @@ export function renderRooms(container, rooms = [], filter = 'all') {
 export function renderAmenities(container, amenities = []) {
   if (!container) return;
   container.innerHTML = amenities
-    .map(
-      (item) => `
-      <article class="card amenity-card">
-        <div class="amenity-card__icon">${getIcon(item.icon)}</div>
-        <h3 class="amenity-card__title">${escapeHtml(item.title)}</h3>
-        <p class="amenity-card__desc">${escapeHtml(item.description)}</p>
-      </article>`
-    )
+    .map((item) => {
+      const bullets = Array.isArray(item.bullets) && item.bullets.length
+        ? item.bullets
+        : [item.description || ''];
+
+      return `
+      <article class="card card--interactive facility-tile">
+        <div class="facility-tile__header">
+          <div class="facility-tile__icon">${getIcon(item.icon)}</div>
+          <h3 class="facility-tile__title">${escapeHtml(item.title)}</h3>
+        </div>
+        <ul class="facility-tile__list">
+          ${bullets
+            .filter(Boolean)
+            .map((line) => `<li class="facility-tile__item"><span>${escapeHtml(line)}</span></li>`)
+            .join('')}
+        </ul>
+        <div class="facility-tile__footer">
+          <span class="facility-tile__meta">Stay Facility</span>
+          <span class="facility-tile__status">${escapeHtml(item.status || 'Included')}</span>
+        </div>
+      </article>`;
+    })
     .join('');
 }
 
 export function renderDiningTags(container, tags = []) {
   if (!container) return;
   container.innerHTML = tags
-    .map((tag) => `<span class="badge badge--gold">${escapeHtml(tag)}</span>`)
+    .map((tag) => `<span class="badge badge--gold badge--pill">${escapeHtml(tag)}</span>`)
     .join('');
 }
 
@@ -151,7 +194,7 @@ export function renderReviews(container, reviews = [], startIndex = 0, visibleCo
 export function renderLandmarks(container, landmarks = []) {
   if (!container) return;
   container.innerHTML = landmarks
-    .map((place) => `<span class="badge badge--gold">${escapeHtml(place)}</span>`)
+    .map((place) => `<span class="badge badge--pill">${escapeHtml(place)}</span>`)
     .join('');
 }
 

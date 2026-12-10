@@ -13,7 +13,9 @@
     content="M.N PG, MN PG Laggere, PG in Laggere Bengaluru, PG near Peenya, PG in Rajagopal Nagar, paying guest 560058, single room PG Laggere, lodge in Laggere Bengaluru"
   />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#ab650e" />
+  <meta name="theme-color" content="#ffd439" />
+  <link rel="icon" type="image/png" href="assets/m.n_pg_logo.png" />
+  <link rel="apple-touch-icon" href="assets/m.n_pg_logo.png" />
   <link rel="canonical" href="https://mn-pg.grexa.site/" />
 
   <!-- Open Graph / Social Sharing -->
@@ -34,11 +36,11 @@
     content="Clean, calm PG accommodation in 3rd Phase, Laggere, Bengaluru with Wi-Fi, RO water, hot water, CCTV, and homely food."
   />
 
-  <!-- Fonts: Outfit (Bold Display) + Plus Jakarta Sans (Clean Body) -->
+  <!-- Fonts: Outfit + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -54,6 +56,7 @@
       "@context": "https://schema.org",
       "@type": "LodgingBusiness",
       "name": "M.N PG",
+      "logo": "assets/m.n_pg_logo.png",
       "description": "Paying Guest and Lodge accommodation in 3rd Phase, Laggere, Bengaluru offering single rooms, shared stays, free Wi-Fi, RO drinking water, hot water, washing machines, CCTV, and homely food.",
       "url": "https://mn-pg.grexa.site/",
       "address": {
@@ -84,11 +87,18 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Clean Warm-Ivory Sticky Header -->
+  <!-- Sticky Light Header -->
   <header class="site-header">
     <div class="container navbar">
       <a class="brand" href="#top" aria-label="M.N PG Home">
-        <span class="brand__mark" aria-hidden="true">MN</span>
+        <img
+          class="brand__logo"
+          data-bind-logo
+          src="assets/m.n_pg_logo.png"
+          alt="M.N PG — Paying Guest Lodge & Accommodation Logo"
+          width="46"
+          height="46"
+        />
         <span class="brand__text">
           <span class="brand__name" data-bind="siteName">M.N PG</span>
           <span class="brand__tagline" data-bind="shortLocation">3rd Phase, Laggere, Bengaluru</span>
@@ -97,10 +107,10 @@
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
         <a class="nav-links__link" href="#rooms">Stays</a>
-        <a class="nav-links__link" href="#amenities">Life &amp; Dining</a>
+        <a class="nav-links__link" href="#amenities">Facilities</a>
         <a class="nav-links__link" href="#gallery">Gallery</a>
         <a class="nav-links__link" href="#reviews">Reviews</a>
-        <a class="nav-links__link" href="#location">Neighbourhood</a>
+        <a class="nav-links__link" href="#location">Location</a>
         <a class="nav-links__link" href="#faq">FAQ</a>
       </nav>
 
@@ -129,7 +139,8 @@
 
   <main id="main-content">
     <!-- Bold Editorial Hero Showcase -->
-    <section class="hero" id="top">
+    <section class="hero has-canvas" id="top">
+      <canvas class="section-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <div class="hero__grid">
           <div>
@@ -185,9 +196,19 @@
             </div>
 
             <div class="hero__floating-card">
-              <div>
-                <div class="hero__floating-label">Paying Guest &amp; Lodge</div>
-                <div class="hero__floating-value">Single Rooms • Shared Stays • Homely Food</div>
+              <div style="display: flex; align-items: center; gap: 0.85rem;">
+                <img
+                  class="brand__logo brand__logo--sm"
+                  data-bind-logo
+                  src="assets/m.n_pg_logo.png"
+                  alt="M.N PG Logo"
+                  width="40"
+                  height="40"
+                />
+                <div>
+                  <div class="hero__floating-label">Paying Guest &amp; Lodge</div>
+                  <div class="hero__floating-value">Single Rooms • Shared Stays • Homely Food</div>
+                </div>
               </div>
               <a
                 class="btn btn--soft-gold"
@@ -202,19 +223,22 @@
           </div>
         </div>
 
-        <!-- 4 Clean Pillar Cards integrated directly into the Hero Showcase -->
-        <div class="hero-pillars" id="highlights-grid" aria-label="Core stay highlights">
+        <!-- Unified 4-Column Bordered Highlight Matrix -->
+        <div class="matrix-grid" id="highlights-grid" aria-label="Core stay highlights">
           <!-- Hydrated from data/pg-data.json -->
         </div>
       </div>
     </section>
 
-    <!-- Rooms & Stay Options with Interactive Filter Tabs -->
+    <!-- 01 / Stay Options -->
     <section class="section" id="rooms">
       <div class="container">
         <div class="section-header section-header--split">
           <div>
-            <span class="eyebrow">Stay Options</span>
+            <div class="section-eyebrow-row">
+              <span class="section-eyebrow">01 / Stay Options</span>
+              <span class="section-eyebrow-line" aria-hidden="true"></span>
+            </div>
             <h2 class="section-title">Choose a Room That Fits Your Routine</h2>
             <p class="section-subtitle">
               Whether you work in Peenya, study nearby, or need a peaceful short lodge stay, every room includes essential daily conveniences.
@@ -235,22 +259,27 @@
       </div>
     </section>
 
-    <!-- Life at M.N PG: Dining & Facilities Bento Grid -->
-    <section class="section section--cream" id="amenities">
+    <!-- 02 / Life & Dining -->
+    <section class="section section--cream has-canvas" id="amenities">
+      <canvas class="section-canvas" id="amenities-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Life at M.N PG</span>
+          <div class="section-eyebrow-row">
+            <span class="section-eyebrow">02 / Life &amp; Facilities</span>
+            <span class="section-eyebrow-line" aria-hidden="true"></span>
+          </div>
           <h2 class="section-title">Homely Dining &amp; Everyday Facilities</h2>
           <p class="section-subtitle">
             Clean infrastructure, dependable utilities, and responsive management—built for comfortable long-term stays in Bengaluru.
           </p>
         </div>
 
-        <div class="bento-layout">
+        <!-- Asymmetric Split: Dining Spotlight (Left) + 2x3 Horizontal Facility Tiles (Right) -->
+        <div class="amenities-split">
           <article class="card dining-spotlight">
             <div>
-              <span class="eyebrow" data-bind="diningEyebrow">Dining &amp; Daily Living</span>
-              <h3 class="section-title" style="font-size: var(--text-2xl);" data-bind="diningTitle">
+              <span class="badge badge--gold" data-bind="diningEyebrow">Dining &amp; Daily Living</span>
+              <h3 class="section-title" style="font-size: var(--text-2xl); margin-top: 1rem;" data-bind="diningTitle">
                 Homely Food &amp; Flexible Choice Cooking
               </h3>
               <p class="section-subtitle" data-bind="diningDescription">
@@ -270,25 +299,28 @@
             </div>
           </article>
 
-          <div class="amenities-bento-grid" id="amenities-grid">
+          <div class="facility-grid" id="amenities-grid">
             <!-- Hydrated from data/pg-data.json -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Asymmetric Featured Photo Gallery -->
+    <!-- 03 / Photo Tour -->
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-header section-header--split">
           <div>
-            <span class="eyebrow">Property Tour</span>
+            <div class="section-eyebrow-row">
+              <span class="section-eyebrow">03 / Property Tour</span>
+              <span class="section-eyebrow-line" aria-hidden="true"></span>
+            </div>
             <h2 class="section-title">Inside M.N PG</h2>
             <p class="section-subtitle">
               Placeholder visuals are loaded cleanly—drop your real photos into <code>assets/images/</code> and update <code>data/pg-data.json</code> anytime.
             </p>
           </div>
-          <button class="btn btn--soft-gold" type="button" id="open-gallery-btn">
+          <button class="btn btn--secondary" type="button" id="open-gallery-btn">
             Open Fullscreen Gallery
           </button>
         </div>
@@ -299,28 +331,17 @@
       </div>
     </section>
 
-    <!-- Authentic, High-Contrast Google Reviews -->
-    <section class="section section--cream" id="reviews">
+    <!-- 04 / Verified Google Reviews -->
+    <section class="section section--cream has-canvas" id="reviews">
+      <canvas class="section-canvas" id="reviews-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header section-header--split">
           <div>
-            <span class="eyebrow">Verified Google Feedback</span>
-            <h2 class="section-title">What Residents Say About Staying Here</h2>
-            <div class="google-summary-card">
-              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.105-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.225 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.02 21.17 7.19 24 12 24Z"/>
-                <path fill="#FBBC05" d="M5.02 14.03A7.2 7.2 0 0 1 4.64 12c0-.7.13-1.38.38-2.03V6.83H1.01A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.01 5.17l4.01-3.14Z"/>
-                <path fill="#EA4335" d="M12 4.83c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.075 1.19 15.3 0 12 0 7.19 0 3.02 2.83 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.14 6.98-5.14Z"/>
-              </svg>
-              <span class="google-summary-score" data-bind="ratingScore">5.0</span>
-              <div>
-                <div class="google-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                <div style="font-size: var(--text-xs); font-weight: 600; color: var(--color-text-secondary);">
-                  Based on <span data-bind="ratingCount">69+ Google reviews</span>
-                </div>
-              </div>
+            <div class="section-eyebrow-row">
+              <span class="section-eyebrow">04 / Resident Feedback</span>
+              <span class="section-eyebrow-line" aria-hidden="true"></span>
             </div>
+            <h2 class="section-title">What Residents Say About Staying Here</h2>
           </div>
 
           <div class="carousel-controls" aria-label="Review carousel controls">
@@ -337,38 +358,70 @@
           </div>
         </div>
 
+        <!-- Featured Review Split Card -->
+        <article class="card featured-review">
+          <div>
+            <span class="badge badge--gold">Featured Google Review</span>
+            <blockquote class="featured-review__quote">
+              “Very good PG, clean, owner is very responsive, homely atmosphere, food is very good, variety of food is available.”
+            </blockquote>
+            <div class="review-card__profile" style="margin-top: 1.25rem;">
+              <span class="review-card__avatar" style="background-color: #34a853;" aria-hidden="true">A</span>
+              <div>
+                <div class="review-card__name">Ajjayya S</div>
+                <div class="review-card__date">Verified Google Reviewer • Feb 2026</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-review__summary">
+            <div class="google-score-row">
+              <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.105-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.225 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.02 21.17 7.19 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.02 14.03A7.2 7.2 0 0 1 4.64 12c0-.7.13-1.38.38-2.03V6.83H1.01A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.01 5.17l4.01-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.83c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.075 1.19 15.3 0 12 0 7.19 0 3.02 2.83 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.14 6.98-5.14Z"/>
+              </svg>
+              <div>
+                <div class="google-summary-score"><span data-bind="ratingScore">5.0</span> / 5</div>
+                <div class="google-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              </div>
+            </div>
+            <p style="font-size: var(--text-sm); color: var(--color-text-secondary);">
+              Based on <strong data-bind="ratingCount">69+ Google reviews</strong> highlighting cleanliness, Wi-Fi, RO water, food quality, and main-road convenience.
+            </p>
+            <a
+              class="btn btn--secondary"
+              data-bind-href="viewMapUrl"
+              href="https://www.google.com/maps/search/?api=1&query=M.N+PG,+police+station+134/1-b,+Rajagopala+nagara+main+road+peena+near+Rajgopal+Nagar,+Ganapathy+Nagar,+3rd+phase,+Laggere+Bengaluru,+Karnataka+560058&query_place_id=ChIJn2PZYP09rjsRBaye8oX8RQw"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read All Reviews on Google →
+            </a>
+          </div>
+        </article>
+
         <div class="reviews-track" id="reviews-track" aria-live="polite">
           <!-- Hydrated from data/pg-data.json -->
         </div>
 
         <div class="reviews-footer">
-          <span style="font-size: var(--text-sm); font-weight: 600; color: var(--color-text-secondary);" id="reviews-page-indicator">
+          <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted);" id="reviews-page-indicator">
             Showing 1–3 of 8 featured reviews
           </span>
-          <a
-            class="google-badge"
-            data-bind-href="viewMapUrl"
-            href="https://www.google.com/maps/search/?api=1&query=M.N+PG,+police+station+134/1-b,+Rajagopala+nagara+main+road+peena+near+Rajgopal+Nagar,+Ganapathy+Nagar,+3rd+phase,+Laggere+Bengaluru,+Karnataka+560058&query_place_id=ChIJn2PZYP09rjsRBaye8oX8RQw"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-              <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.105-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.225 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.02 21.17 7.19 24 12 24Z"/>
-              <path fill="#FBBC05" d="M5.02 14.03A7.2 7.2 0 0 1 4.64 12c0-.7.13-1.38.38-2.03V6.83H1.01A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.01 5.17l4.01-3.14Z"/>
-              <path fill="#EA4335" d="M12 4.83c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.075 1.19 15.3 0 12 0 7.19 0 3.02 2.83 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.14 6.98-5.14Z"/>
-            </svg>
-            <strong>Read All Reviews on Google →</strong>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- Neighbourhood & Location Guide -->
+    <!-- 05 / Neighbourhood & Location -->
     <section class="section" id="location">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Neighbourhood Guide</span>
+          <div class="section-eyebrow-row">
+            <span class="section-eyebrow">05 / Neighbourhood Guide</span>
+            <span class="section-eyebrow-line" aria-hidden="true"></span>
+          </div>
           <h2 class="section-title">Conveniently Located in 3rd Phase, Laggere</h2>
           <p class="section-subtitle">
             Quick main-road access near Rajgopal Nagar Police Station, connecting smoothly to Peenya Industrial Area and West Bengaluru transit.
@@ -449,7 +502,7 @@
             <div class="map-frame__bar">
               <span>3rd Phase, Laggere • Bengaluru 560058</span>
               <a
-                style="color: var(--color-brand-deep);"
+                style="color: var(--color-gold-text);"
                 data-bind-href="viewMapUrl"
                 href="https://www.google.com/maps/search/?api=1&query=M.N+PG,+police+station+134/1-b,+Rajagopala+nagara+main+road+peena+near+Rajgopal+Nagar,+Ganapathy+Nagar,+3rd+phase,+Laggere+Bengaluru,+Karnataka+560058&query_place_id=ChIJn2PZYP09rjsRBaye8oX8RQw"
                 target="_blank"
@@ -463,11 +516,14 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- 06 / Frequently Asked Questions -->
     <section class="section section--cream" id="faq">
       <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Helpful Answers</span>
+        <div class="section-header">
+          <div class="section-eyebrow-row">
+            <span class="section-eyebrow">06 / Helpful Answers</span>
+            <span class="section-eyebrow-line" aria-hidden="true"></span>
+          </div>
           <h2 class="section-title">Frequently Asked Questions</h2>
           <p class="section-subtitle">
             Everything prospective residents ask before booking a room or visiting M.N PG.
@@ -480,13 +536,14 @@
       </div>
     </section>
 
-    <!-- Warm Sunlit Contact & Visit Banner -->
+    <!-- 07 / Schedule a Visit & Callback -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-banner">
+        <div class="contact-banner has-canvas">
+          <canvas class="section-canvas" id="contact-canvas" aria-hidden="true"></canvas>
           <div>
-            <span class="eyebrow">Schedule a Visit</span>
-            <h2 class="contact-banner__title">Ready to Move In or Inspect a Room?</h2>
+            <span class="badge badge--gold">07 / Schedule a Visit</span>
+            <h2 class="contact-banner__title" style="margin-top: 1rem;">Ready to Move In or Inspect a Room?</h2>
             <p class="contact-banner__desc">
               Share your room preference and move-in date. M.N PG will reach out promptly with current bed availability and monthly tariff details.
             </p>
@@ -557,13 +614,20 @@
     </section>
   </main>
 
-  <!-- Warm-Sand Light Footer -->
+  <!-- Light Warm Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <a class="brand" href="#top" style="margin-bottom: 1rem;">
-            <span class="brand__mark" aria-hidden="true">MN</span>
+            <img
+              class="brand__logo brand__logo--lg"
+              data-bind-logo
+              src="assets/m.n_pg_logo.png"
+              alt="M.N PG — Paying Guest Lodge & Accommodation Logo"
+              width="56"
+              height="56"
+            />
             <span class="brand__text">
               <span class="brand__name" data-bind="siteName">M.N PG</span>
               <span class="brand__tagline" data-bind="shortLocation">3rd Phase, Laggere, Bengaluru</span>
@@ -591,7 +655,7 @@
           <p style="font-size: var(--text-sm); color: var(--color-text-primary);" data-bind="fullAddress">
             134/1-B, Near Rajgopal Nagar Police Station, Rajagopala Nagara Main Road, Ganapathy Nagar, 3rd Phase, Laggere, Bengaluru, Karnataka 560058
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: var(--text-sm); font-weight: 600; color: var(--color-brand-deep);">
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: var(--text-sm); font-weight: 600; color: var(--color-gold-text);">
             <a
               data-bind-href="directionsUrl"
               href="https://www.google.com/maps/dir/?api=1&destination=M.N+PG,+police+station+134/1-b,+Rajagopala+nagara+main+road+peena+near+Rajgopal+Nagar,+Ganapathy+Nagar,+3rd+phase,+Laggere+Bengaluru,+Karnataka+560058&destination_place_id=ChIJn2PZYP09rjsRBaye8oX8RQw"
@@ -635,11 +699,21 @@
   <div class="modal-backdrop" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title" hidden>
     <div class="modal-dialog">
       <div class="modal-header">
-        <div>
-          <h2 id="enquiry-modal-title" style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700;">Contact M.N PG</h2>
-          <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 0.25rem;">
-            Share your details and we will get back to you regarding room availability.
-          </p>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <img
+            class="brand__logo brand__logo--sm"
+            data-bind-logo
+            src="assets/m.n_pg_logo.png"
+            alt="M.N PG Logo"
+            width="40"
+            height="40"
+          />
+          <div>
+            <h2 id="enquiry-modal-title" style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700;">Contact M.N PG</h2>
+            <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 0.2rem;">
+              Share your details and we will get back to you regarding room availability.
+            </p>
+          </div>
         </div>
         <button class="modal-close" type="button" data-close-modal="enquiry-modal" aria-label="Close enquiry dialog">✕</button>
       </div>

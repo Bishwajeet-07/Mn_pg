@@ -4,13 +4,14 @@
 
 @media (max-width: 1024px) {
   .hero__grid,
-  .bento-layout,
+  .amenities-split,
+  .featured-review,
   .location-grid,
   .contact-banner {
     grid-template-columns: 1fr;
   }
 
-  .hero-pillars,
+  .matrix-grid,
   .gallery-mosaic {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -30,6 +31,10 @@
     --section-py: 3.5rem;
   }
 
+  .container {
+    padding-inline: var(--space-5);
+  }
+
   .navbar {
     gap: var(--space-3);
     min-height: 66px;
@@ -40,13 +45,18 @@
   }
 
   .navbar__actions .btn--primary {
-    padding: 0.65rem 0.95rem;
+    padding: 0.65rem 1rem;
     font-size: var(--text-xs);
   }
 
   .navbar__actions .btn--secondary,
   .brand__tagline {
     display: none;
+  }
+
+  .brand__logo {
+    width: 40px;
+    height: 40px;
   }
 
   .nav-toggle {
@@ -77,8 +87,8 @@
   .grid-2,
   .grid-3,
   .grid-4,
-  .hero-pillars,
-  .amenities-bento-grid,
+  .matrix-grid,
+  .facility-grid,
   .reviews-track,
   .footer-grid {
     grid-template-columns: 1fr;
@@ -121,6 +131,11 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal-ready {
+    opacity: 1;
+    transform: none;
   }
 
   *,

@@ -55,6 +55,20 @@ export function bindDataAttributes(data) {
     }
   });
 
+  const logoSrc = data.site?.logo?.src;
+  const logoAlt = data.site?.logo?.alt || `${data.site?.name || 'M.N PG'} Logo`;
+
+  if (logoSrc) {
+    document.querySelectorAll('[data-bind-logo]').forEach((imgEl) => {
+      imgEl.setAttribute('src', logoSrc);
+      imgEl.setAttribute('alt', logoAlt);
+    });
+
+    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((linkEl) => {
+      linkEl.setAttribute('href', logoSrc);
+    });
+  }
+
   const heroImg = document.getElementById('hero-image');
   if (heroImg && data.hero?.image) {
     heroImg.src = data.hero.image;

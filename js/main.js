@@ -18,6 +18,7 @@ import {
   initGalleryLightbox,
   initModalsAndEnquiry
 } from './interactions.js';
+import { initAmbientCanvases, refreshAmbientCanvases, initScrollReveals } from './canvas-effects.js';
 
 /**
  * Application entry point.
@@ -31,6 +32,7 @@ async function bootstrap() {
 
   initNavigation();
   initFloatingWidget();
+  initAmbientCanvases();
 
   try {
     const data = await loadPgData('./data/pg-data.json');
@@ -52,9 +54,13 @@ async function bootstrap() {
     initReviewsCarousel(data.reviews);
     initGalleryLightbox(data.gallery);
     initModalsAndEnquiry(data.contact);
+    initScrollReveals();
+    requestAnimationFrame(refreshAmbientCanvases);
+    window.addEventListener('load', refreshAmbientCanvases);
   } catch (error) {
     console.error('Failed to initialize M.N PG website:', error);
     initModalsAndEnquiry({});
+    initScrollReveals();
   }
 }
 

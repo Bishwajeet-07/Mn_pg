@@ -4,6 +4,10 @@
     "fullName": "M.N PG & Lodge",
     "tagline": "Comfortable Stay in Laggere, Bengaluru",
     "category": "Paying Guest & Lodge",
+    "logo": {
+      "src": "assets/m.n_pg_logo.png",
+      "alt": "M.N PG — Paying Guest Lodge & Accommodation Logo"
+    },
     "city": "Bengaluru",
     "state": "Karnataka",
     "shortLocation": "3rd Phase, Laggere, Bengaluru, Karnataka",
@@ -67,13 +71,18 @@
     {
       "id": "single-room",
       "category": "single",
-      "badge": "Most Requested",
+      "badge": "Single Occupancy",
       "title": "Private Single Room",
       "description": "Quiet, well-ventilated single-occupancy room ideal for working professionals seeking privacy near Peenya and Laggere.",
       "image": "assets/images/placeholders/room-single.svg",
       "imageAlt": "Private single occupancy PG room placeholder at M.N PG",
       "tariffLabel": "Monthly Tariff",
-      "tariffValue": "Contact for Current Rate",
+      "tariffValue": "Contact for Rate",
+      "specs": [
+        { "label": "Privacy", "value": "1 Person" },
+        { "label": "Utilities", "value": "Wi-Fi + RO" },
+        { "label": "Laundry", "value": "Washer" }
+      ],
       "features": [
         "Private single-occupancy comfort",
         "Good natural light and ventilation",
@@ -90,7 +99,12 @@
       "image": "assets/images/placeholders/room-shared.svg",
       "imageAlt": "Shared PG accommodation room placeholder at M.N PG",
       "tariffLabel": "Monthly Tariff",
-      "tariffValue": "Contact for Current Rate",
+      "tariffValue": "Contact for Rate",
+      "specs": [
+        { "label": "Style", "value": "Shared PG" },
+        { "label": "Dining", "value": "Homely Food" },
+        { "label": "Access", "value": "Main Road" }
+      ],
       "features": [
         "Budget-friendly monthly stay option",
         "Homely atmosphere & clean upkeep",
@@ -101,13 +115,18 @@
     {
       "id": "short-lodge-stay",
       "category": "lodge",
-      "badge": "Flexible Stay",
+      "badge": "Flexible Lodge",
       "title": "Lodge & Short-Term Stay",
       "description": "Clean, ready-to-move rooms for visitors, job seekers, or short project stays requiring main-road connectivity in West Bengaluru.",
       "image": "assets/images/placeholders/common-lounge.svg",
       "imageAlt": "Flexible lodge stay room placeholder at M.N PG",
       "tariffLabel": "Stay Tariff",
-      "tariffValue": "Enquire for Availability",
+      "tariffValue": "Enquire Today",
+      "specs": [
+        { "label": "Duration", "value": "Flexible" },
+        { "label": "Safety", "value": "CCTV" },
+        { "label": "Transit", "value": "560058" }
+      ],
       "features": [
         "Near Rajgopal Nagar Police Station",
         "Easy access to buses and main road",
@@ -120,32 +139,56 @@
     {
       "icon": "wifi",
       "title": "Free Wi-Fi Internet",
-      "description": "Complimentary high-speed internet available for rooms to support remote work, classes, and daily browsing."
+      "status": "Included",
+      "bullets": [
+        "High-speed Wi-Fi across all rooms",
+        "Built for remote work & daily study"
+      ]
     },
     {
       "icon": "droplet",
-      "title": "Purified RO Drinking Water",
-      "description": "Clean, filtered RO drinking water maintained regularly across the property for all residents."
+      "title": "Purified RO Water",
+      "status": "24/7 Access",
+      "bullets": [
+        "Clean RO drinking water on-site",
+        "Regularly serviced filtration unit"
+      ]
     },
     {
       "icon": "flame",
-      "title": "24/7 Hot Water",
-      "description": "Consistent hot water supply so early-morning shifts and Bengaluru winters remain comfortable."
+      "title": "Hot Water Supply",
+      "status": "Daily Ready",
+      "bullets": [
+        "Consistent hot water for early shifts",
+        "Comfortable across Bengaluru seasons"
+      ]
     },
     {
       "icon": "washer",
-      "title": "Washing Machine Facility",
-      "description": "Dedicated washing machines available on-site for hassle-free weekly laundry."
+      "title": "Washing Machines",
+      "status": "On-Site",
+      "bullets": [
+        "Dedicated washing machine access",
+        "Hassle-free weekly laundry routine"
+      ]
     },
     {
       "icon": "tv",
-      "title": "Television & Ventilation",
-      "description": "Rooms designed with good airflow and ventilation along with television facility."
+      "title": "TV & Room Ventilation",
+      "status": "Airy Rooms",
+      "bullets": [
+        "Natural airflow & cross-ventilation",
+        "Television facility for relaxation"
+      ]
     },
     {
       "icon": "shield",
-      "title": "CCTV & Responsive Care",
-      "description": "CCTV surveillance in common areas backed by an approachable, responsive owner."
+      "title": "CCTV & Owner Care",
+      "status": "Verified",
+      "bullets": [
+        "CCTV monitoring in common areas",
+        "Responsive, approachable management"
+      ]
     }
   ],
   "dining": {
