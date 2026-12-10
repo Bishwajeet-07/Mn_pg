@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Dining and Self-Cooking Space Placeholder">
+  <rect width="800" height="500" fill="#FAF5E8"/>
+  <rect x="32" y="32" width="736" height="436" rx="18" fill="#FFFEFA" stroke="#D9CBB0" stroke-width="2" stroke-dasharray="8 6"/>
+  <g transform="translate(400 210)" fill="none" stroke="#1E1B16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="10" r="54" fill="#FEF2CC"/>
+    <circle cx="0" cy="10" r="32" fill="#FFFFFF" stroke="#E09F1F"/>
+    <path d="M-95 -40 V60 M-107 -40 V-10 M-83 -40 V-10 M95 -40 V60 M95 -40 C112 -25 112 0 95 10"/>
+  </g>
+  <text x="400" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E1B16">Dining &amp; Self-Cooking</text>
+  <text x="400" y="370" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#665E52">Placeholder • Replace with kitchen/dining photo (800×500)</text>
+</svg>

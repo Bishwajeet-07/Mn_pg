@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mn-pg.grexa.site/sitemap.xml

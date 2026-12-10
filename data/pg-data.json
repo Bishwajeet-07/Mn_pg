@@ -1,0 +1,285 @@
+{
+  "site": {
+    "name": "M.N PG",
+    "fullName": "M.N PG & Lodge",
+    "tagline": "Comfortable Stay in Laggere, Bengaluru",
+    "category": "Paying Guest & Lodge",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "shortLocation": "3rd Phase, Laggere, Bengaluru, Karnataka",
+    "fullAddress": "134/1-B, Near Rajgopal Nagar Police Station, Rajagopala Nagara Main Road, Ganapathy Nagar, 3rd Phase, Laggere, Bengaluru, Karnataka 560058",
+    "mapLinks": {
+      "placeId": "ChIJn2PZYP09rjsRBaye8oX8RQw",
+      "viewUrl": "https://www.google.com/maps/search/?api=1&query=M.N+PG,+police+station+134/1-b,+Rajagopala+nagara+main+road+peena+near+Rajgopal+Nagar,+Ganapathy+Nagar,+3rd+phase,+Laggere+Bengaluru,+Karnataka+560058&query_place_id=ChIJn2PZYP09rjsRBaye8oX8RQw",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=M.N+PG,+police+station+134/1-b,+Rajagopala+nagara+main+road+peena+near+Rajgopal+Nagar,+Ganapathy+Nagar,+3rd+phase,+Laggere+Bengaluru,+Karnataka+560058&destination_place_id=ChIJn2PZYP09rjsRBaye8oX8RQw",
+      "embedUrl": "https://maps.google.com/maps?q=M.N%20PG,%20134%2F1-b,%20Rajagopala%20nagara%20main%20road,%20Ganapathy%20Nagar,%203rd%20phase,%20Laggere,%20Bengaluru%20560058&t=&z=16&ie=UTF8&iwloc=&output=embed"
+    }
+  },
+  "contact": {
+    "phoneDisplay": "Available on Enquiry",
+    "phoneHref": "",
+    "whatsappNumber": "",
+    "email": "",
+    "enquiryHours": "Daily • Enquiries accepted anytime during the day",
+    "defaultMessage": "I'm interested in staying at M.N PG in Laggere. Please share room availability and monthly tariff details."
+  },
+  "hero": {
+    "eyebrow": "3rd Phase, Laggere • Bengaluru 560058",
+    "title": "Modern, Peaceful PG Living Built for Everyday Comfort.",
+    "description": "Steps from Rajagopala Nagara Main Road and minutes from Peenya Industrial Area. Enjoy airy, well-ventilated rooms, homely meals, RO water, high-speed Wi-Fi, and caring owner management.",
+    "image": "assets/images/placeholders/hero-building.svg",
+    "imageAlt": "M.N PG building exterior placeholder — replace with exterior photograph",
+    "rating": {
+      "score": "5.0",
+      "outOf": "5",
+      "countLabel": "69+ Google reviews"
+    },
+    "atAGlance": [
+      { "label": "Property Type", "value": "Paying Guest & Lodge" },
+      { "label": "Neighbourhood", "value": "3rd Phase, Laggere (560058)" },
+      { "label": "Dining & Kitchen", "value": "Homely Food & Choice Cooking" },
+      { "label": "Key Comforts", "value": "Wi-Fi • Hot Water • CCTV • RO" }
+    ]
+  },
+  "highlights": [
+    {
+      "icon": "wifi",
+      "title": "High-Speed Free Wi-Fi",
+      "description": "Reliable connectivity across rooms for work and study."
+    },
+    {
+      "icon": "water",
+      "title": "RO Water & Hot Water",
+      "description": "Purified drinking water and hot water facility for daily comfort."
+    },
+    {
+      "icon": "shield",
+      "title": "CCTV & Main Road Access",
+      "description": "Monitored premises steps away from Rajagopala Nagara Main Road."
+    },
+    {
+      "icon": "utensils",
+      "title": "Homely Food & Self-Cooking",
+      "description": "Quality daily meals alongside flexible self-cooking support."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "single-room",
+      "category": "single",
+      "badge": "Most Requested",
+      "title": "Private Single Room",
+      "description": "Quiet, well-ventilated single-occupancy room ideal for working professionals seeking privacy near Peenya and Laggere.",
+      "image": "assets/images/placeholders/room-single.svg",
+      "imageAlt": "Private single occupancy PG room placeholder at M.N PG",
+      "tariffLabel": "Monthly Tariff",
+      "tariffValue": "Contact for Current Rate",
+      "features": [
+        "Private single-occupancy comfort",
+        "Good natural light and ventilation",
+        "Free Wi-Fi, TV & RO water access",
+        "Hot water & washing machine access"
+      ]
+    },
+    {
+      "id": "shared-room",
+      "category": "shared",
+      "badge": "Value Stay",
+      "title": "Shared PG Accommodation",
+      "description": "Clean, comfortable shared living space suited for students and trainees looking for an affordable, homely stay in Bengaluru.",
+      "image": "assets/images/placeholders/room-shared.svg",
+      "imageAlt": "Shared PG accommodation room placeholder at M.N PG",
+      "tariffLabel": "Monthly Tariff",
+      "tariffValue": "Contact for Current Rate",
+      "features": [
+        "Budget-friendly monthly stay option",
+        "Homely atmosphere & clean upkeep",
+        "High-speed Wi-Fi & purified RO water",
+        "Convenient commute to Peenya & main road"
+      ]
+    },
+    {
+      "id": "short-lodge-stay",
+      "category": "lodge",
+      "badge": "Flexible Stay",
+      "title": "Lodge & Short-Term Stay",
+      "description": "Clean, ready-to-move rooms for visitors, job seekers, or short project stays requiring main-road connectivity in West Bengaluru.",
+      "image": "assets/images/placeholders/common-lounge.svg",
+      "imageAlt": "Flexible lodge stay room placeholder at M.N PG",
+      "tariffLabel": "Stay Tariff",
+      "tariffValue": "Enquire for Availability",
+      "features": [
+        "Near Rajgopal Nagar Police Station",
+        "Easy access to buses and main road",
+        "CCTV coverage & responsive management",
+        "Clean linen and essential utilities"
+      ]
+    }
+  ],
+  "amenities": [
+    {
+      "icon": "wifi",
+      "title": "Free Wi-Fi Internet",
+      "description": "Complimentary high-speed internet available for rooms to support remote work, classes, and daily browsing."
+    },
+    {
+      "icon": "droplet",
+      "title": "Purified RO Drinking Water",
+      "description": "Clean, filtered RO drinking water maintained regularly across the property for all residents."
+    },
+    {
+      "icon": "flame",
+      "title": "24/7 Hot Water",
+      "description": "Consistent hot water supply so early-morning shifts and Bengaluru winters remain comfortable."
+    },
+    {
+      "icon": "washer",
+      "title": "Washing Machine Facility",
+      "description": "Dedicated washing machines available on-site for hassle-free weekly laundry."
+    },
+    {
+      "icon": "tv",
+      "title": "Television & Ventilation",
+      "description": "Rooms designed with good airflow and ventilation along with television facility."
+    },
+    {
+      "icon": "shield",
+      "title": "CCTV & Responsive Care",
+      "description": "CCTV surveillance in common areas backed by an approachable, responsive owner."
+    }
+  ],
+  "dining": {
+    "eyebrow": "Dining & Daily Living",
+    "title": "Homely Food & Flexible Choice Cooking",
+    "description": "Residents highlight both the quality and variety of meals as well as the convenience of self-cooking facilities—making M.N PG feel like home rather than a crowded hostel.",
+    "image": "assets/images/placeholders/dining-kitchen.svg",
+    "imageAlt": "Clean dining and self-cooking kitchen placeholder at M.N PG",
+    "tags": [
+      "Homely Atmosphere",
+      "Quality Daily Meals",
+      "Choice & Self-Cooking",
+      "Clean Kitchen & RO Water"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "assets/images/placeholders/hero-building.svg",
+      "alt": "M.N PG exterior building facade placeholder",
+      "caption": "Building Exterior & Main Entrance"
+    },
+    {
+      "src": "assets/images/placeholders/room-single.svg",
+      "alt": "Single occupancy room interior placeholder",
+      "caption": "Single Room — Bright & Ventilated"
+    },
+    {
+      "src": "assets/images/placeholders/room-shared.svg",
+      "alt": "Shared room layout placeholder",
+      "caption": "Shared Room Accommodation"
+    },
+    {
+      "src": "assets/images/placeholders/dining-kitchen.svg",
+      "alt": "Dining and self-cooking area placeholder",
+      "caption": "Dining & Self-Cooking Space"
+    },
+    {
+      "src": "assets/images/placeholders/laundry-water.svg",
+      "alt": "Washing machine and RO drinking water station placeholder",
+      "caption": "Washing Machine & RO Water"
+    },
+    {
+      "src": "assets/images/placeholders/common-lounge.svg",
+      "alt": "Common corridor and lounge placeholder",
+      "caption": "Clean Corridors & Common Area"
+    },
+    {
+      "src": "assets/images/placeholders/security-entrance.svg",
+      "alt": "CCTV monitored entry gate placeholder",
+      "caption": "CCTV Monitored Entry"
+    },
+    {
+      "src": "assets/images/placeholders/neighborhood-road.svg",
+      "alt": "Rajagopala Nagara Main Road proximity placeholder",
+      "caption": "Near Rajagopala Nagara Main Road"
+    }
+  ],
+  "reviews": [
+    {
+      "author": "AWAIS KHAN",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "The PG is very good and they provide facilities like TV, Wi-Fi, CCTV camera, hot water, RO water, washing machines, and food."
+    },
+    {
+      "author": "Ajjayya S",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "Very good PG, clean, owner is very responsive, homely atmosphere, food is very good, variety of food is available."
+    },
+    {
+      "author": "Khasim Khasim",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "Reasonable price, good ventilation, and good food quality."
+    },
+    {
+      "author": "Prabhu.U",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "Good PG, owner response is very good, food and other facilities are great."
+    },
+    {
+      "author": "Manjunath DB",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "Good specialty meals, water and all facilities are very good. Located close to the main road—the PG is very nice."
+    },
+    {
+      "author": "Naveen Kumar C",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "Very good facility in this PG, very good PG and owner response is good."
+    },
+    {
+      "author": "Rajpal Prasad",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "Good PG, good food, and owner response is fine."
+    },
+    {
+      "author": "Ashok kumar Rocky",
+      "date": "Feb 2026",
+      "rating": 5,
+      "text": "Good PG, owner gives good response and facilities are also good."
+    }
+  ],
+  "landmarks": [
+    "Rajgopal Nagar Police Station (Landmark)",
+    "Rajagopala Nagara Main Road",
+    "Peenya Industrial Area",
+    "Ganapathy Nagar, Laggere",
+    "Laggere 3rd Phase Bus Access"
+  ],
+  "faqs": [
+    {
+      "question": "Where is M.N PG located in Bengaluru?",
+      "answer": "M.N PG is located at 134/1-B, Near Rajgopal Nagar Police Station, Rajagopala Nagara Main Road, Ganapathy Nagar, 3rd Phase, Laggere, Bengaluru, Karnataka 560058—conveniently close to Peenya and main road transit."
+    },
+    {
+      "question": "What facilities are included for residents?",
+      "answer": "Residents have access to free Wi-Fi, RO drinking water, hot water, washing machines, TV, CCTV surveillance in common areas, well-ventilated rooms, and homely food with self-cooking options."
+    },
+    {
+      "question": "Are single rooms available?",
+      "answer": "Yes, comfortable single rooms as well as shared and flexible lodge stays are offered depending on current availability. Submit an enquiry to confirm open beds and rooms."
+    },
+    {
+      "question": "What should I include when sending an enquiry?",
+      "answer": "Share your mobile number, whether you prefer a single or shared room, your expected move-in date, and any specific preferences so M.N PG can get back to you with exact tariff and availability details."
+    },
+    {
+      "question": "When can I contact or visit M.N PG?",
+      "answer": "You can submit an enquiry anytime during the day, or use the Google Maps directions link to visit the property directly near Rajgopal Nagar Police Station."
+    }
+  ]
+}
